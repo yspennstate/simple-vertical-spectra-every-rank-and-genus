@@ -1,0 +1,764 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\U}{U}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ad}{Ad}
+\newcommand{\cX}{\mathcal X}
+\title{Simple vertical spectra in every rank and genus}
+\author{Joshua Paik\thanks{Independent researcher.} \and Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School
+of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership
+with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a construction of simple vertical spectra on unitary character varieties over closed Teichm\"uller geodesics,
+with no restriction relating rank and genus. The new step is to make a single vertical circle cross each of several
+horizontal circles twice. The resulting commutator form separates the rates on a repeated eigenspace. We compute the
+residual form at the single-crossing leaf to separate rates that agree to first order. For the resulting invariant sets
+we compute the limiting Hausdorff dimension.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 37D25, 37E30, 30F60, 57K20.
+
+\noindent\textit{Keywords.} Teichm\"uller flow, character variety, Lyapunov spectrum, multitwist, twisted cohomology.
+
+\section{Introduction}
+The Teichm\"uller flow on a stratum of abelian differentials carries the Kontsevich--Zorich cocycle, the action of the
+flow on the first cohomology of the surface. Its Lyapunov exponents govern the deviation of ergodic averages of
+translation flows. For the Masur--Veech measures~\cite{Masur,Veech} Forni proved that none of the nontrivial exponents is zero~\cite{Forni},
+and Avila and Viana proved that the positive ones are distinct~\cite{AV}, as Kontsevich and Zorich had conjectured~\cite{Kontsevich,Zorich}.
+
+The same question can be asked with coefficients. Fix a compact Lie group $K$ and a closed oriented surface $S$. The
+mapping class group acts on the character variety $\Hom(\pi_1S,K)/K$, and the action preserves the symplectic form found
+by Goldman on its smooth part~\cite{Goldman}. The action is ergodic for the symplectic volume, as Goldman proved for $K=\SU(2)$~\cite{Goldman97}
+and Pickrell and Xia, on each connected component, for compact connected $K$~\cite{PX}. Over the Teichm\"uller flow this gives a flow on the bundle
+with fibre the character variety, introduced by Forni and Goldman~\cite{FG}, who proved that, when $K$ is
+compact, it is strongly mixing over each component of the character variety and of each stratum. Forni, Goldman, Lawton
+and Matheus proved that over two Teichm\"uller curves whose Kontsevich--Zorich spectrum is degenerate, the fibre
+exponents at an invariant $\SU(2)$ representation are all nonzero~\cite[Theorems~0.1 and~0.2]{FGLM}. Along a closed
+Teichm\"uller geodesic the return map on a fibre is the action of a single mapping class. At a character $\rho$ with
+central stabilizer its derivative maps $H^1(S;\Ad\rho)$, cohomology with coefficients in the adjoint representation, to
+the corresponding space at the image character. Along an orbit these maps form a cocycle,
+and we call its Lyapunov exponents the \emph{vertical} exponents, to distinguish them from the ordinary Kontsevich--Zorich exponents of the base.
+
+Shmalo and Paik~\cite{SP} built closed periods from two multitwists, coded the return near a fixed
+character by a full shift, and obtained complete separation of the vertical
+exponents when $g\ge n$ and for $(n,g)=(3,2)$. For all $n,g\ge2$ a second construction there gives a full shift on
+about $N^{(2n-1)(g-1)}$ symbols on which the largest $2(n-1)(g-1)$ positive exponents are simple. Their Question~2 asks
+whether the remaining positive exponents can be separated when $n>g$ and $n\ge4$; there the large fixed spaces of the
+nonregular leaves enter at small weights with possible multiplicity. \Cref{thm:main} below answers this question: all
+the positive vertical exponents are separated for every $n,g\ge2$, on shifts whose number of symbols grows with
+the same power of $N$, and
+\cref{cor:dim} gives the limiting dimension of the invariant sets.
+
+We fix the conventions. Let $S$ be a closed oriented surface of genus $g\ge 2$. For $K=\SU(n)$ or $\U(n)$ write
+$\cX_K=\Hom_{\mathrm{irr}}(\pi_1S,K)/K$. A closed period includes its gluing $f$, with return
+$[\rho]\mapsto[\rho\circ f_*^{-1}]$ and time convention $g_t=\diag(e^t,e^{-t})$. The derivative on the fibre acts on
+cohomology with adjoint coefficients. For $K=\SU(2)$, for instance, the adjoint representation is real and
+three-dimensional, and cohomology with coefficients in the defining two-dimensional representation gives a different
+cocycle.
+
+\begin{theorem}\label{thm:main}
+For every $n,g\ge 2$ put
+\[
+m=(g-1)(n^2-1),\qquad r=(g-1)(2n-1).
+\]
+There are $m+g$ distinct positive numbers $\nu_j$. For every sufficiently small $\eta>0$ and every sufficiently large
+integer $N$ there is a closed period of length $T_N=\log N+O(1)$ in the stratum with $2g-2$ simple zeros with the
+following properties.
+\begin{enumerate}
+\item The return on $\cX_{\SU(n)}$ has a compact invariant set conjugate to a two-sided full shift on at least
+$c_\eta N^r$ symbols, where $c_\eta>0$ does not depend on $N$. Each character there has dense
+image.
+\item In return units, for every ergodic probability on this set, there is one positive vertical exponent in each of
+$m$ prescribed intervals
+\[
+(\log N+\log\nu_j-\eta,\ \log N+\log\nu_j+\eta).
+\]
+The $g$ positive ordinary cohomology exponents lie one in each remaining interval. The intervals are disjoint. In each
+spectrum the rest are the corresponding negatives.
+\item Scalar multiplication embeds the product of this set with the character torus $\Hom(\pi_1S,\U(1))$ into $\cX_{\U(n)}$. For every
+ergodic probability on this product the vertical spectrum is the union of the two lists and their negatives. There are
+ergodic probabilities giving dense image almost surely.
+\end{enumerate}
+In flow units all the positive exponents tend uniformly to one as $N\to\infty$.
+\end{theorem}
+
+The fibre $\cX_{\SU(n)}$ has dimension $2m$, so the theorem separates all $m$ positive vertical exponents from one another
+and from the $g$ positive Kontsevich--Zorich exponents. The assertion concerns existence: it concerns particular
+measures on particular closed periods. It does not decide simplicity for the smooth fibre volume, or the question of
+full dimension for $n\ge3$, and the width of a gap in flow units can tend to zero. Avila and Viana deduce simplicity for the Masur--Veech measures from two
+conditions on the cocycle over a symbolic coding of the flow, which they call pinching and twisting~\cite{AV}.
+\Cref{thm:main} gives simple spectrum at selected periodic data for the derivative on the character variety fibre;
+whether an argument of their kind can be carried out for this derivative over a natural measure is open.
+
+\subsection*{The idea}
+Over a closed period made of a horizontal multitwist $H$ and a vertical multitwist $V$, the derivative of the return $VH^N$,
+divided by $N$, is close to a fixed operator. Its nonzero part is similar to the weighted Gram matrix
+\[
+Q=W^{1/2}RV_0R^*W^{1/2}
+\]
+of the crossing map $R$, which pairs the parallel labels on the horizontal circles with the labels on the vertical
+circles (\cref{sec:return}); $W$ and $V_0$ are the diagonal matrices of twist multiplicities of the horizontal and the
+vertical curves. On the invariant set each vertical rate lies within a prescribed $\eta$ of $\log N$ plus the logarithm
+of an eigenvalue of $Q$, and the ordinary rates are placed in the same way by a matrix $Q_0$ built from the ordinary
+crossings. So the whole problem is to make the spectra of $Q$ and $Q_0$ positive, simple and disjoint.
+
+If a vertical circle crosses a horizontal circle $H$ only once, the label space $L_H$ enters $Q$ through an isometry, and
+to first order the diagonal block of $Q$ on $L_H$ is a scalar. All the rates coming from $L_H$ then coincide. At a
+horizontal circle whose holonomy has a centralizer of dimension $(n-1)^2$, which exceeds one when $n\ge3$, this is a
+repeated eigenvalue. Here the vertical circle $B$ crosses each such circle twice, and the two crossings see the
+label through transports that differ by $\Ad b$, where $b$ is the gluing transition across $B$. The two contributions interfere:
+\[
+\|(\Ad b^2+\Ad b)\xi\|^2=4\|\xi\|^2-\|[b,\xi]\|_{HS}^2 ,
+\]
+and the commutator form on the right has simple spectrum (\cref{lem:compression}). A double crossing can be arranged on
+every such circle at once, with a single further vertical curve (\cref{sec:curves}).
+
+One circle, $Y$, is still crossed once. There the rates agree to first order and are separated at second order by a form
+$Q_p$, the part of the diagonal labels at $Y$ that the leaf spaces of the double crossings miss; see \eqref{eq:Y}. The remaining
+circles are added one at a time with small weights. Each new block of eigenvalues is then governed by the part of its row
+orthogonal to the earlier ones (\cref{lem:weights}), and \cref{lem:distances} computes these parts.
+
+The symbols of the shift come from a choice of logarithms. The $N$th power of each horizontal holonomy can be undone by
+any central element of its centralizer that exponentiates to its inverse. These choices form a translate of a lattice of
+rank $r$, and choosing one of size at most $\kappa N$, for a small fixed $\kappa$, at each return gives a full shift on about $N^r$ symbols. The invariant sets
+obtained this way have dimension tending to $2r$ (\cref{cor:dim}). For $n\ge3$ this falls short of the dimension of the
+fibre.
+
+\Cref{sec:curves} builds the surface and the local system, \cref{sec:compression} proves the two linear algebra
+lemmas, \cref{sec:separate} chooses the weights, \cref{sec:return} passes from the matrices to the return
+map, and \cref{sec:dimension} computes the dimension.
+\section{Curves and labels}\label{sec:curves}
+
+\subsection{A double with repeated crossings}
+Take two copies of a planar surface with $g$ inner boundary circles, the \emph{leaves}, numbered $1,\dots,g$, and one
+outer boundary. A set of leaves names a contour enclosing them. Let $I=\{1,\dots,g\}\setminus\{2\}$, ordered increasingly; thus
+$I=\{1\}$ when $g=2$. Our
+horizontal curves are the cuffs $X_i$ at the leaves $i\in I$, the cuff $Y$ at leaf $2$, and the curves
+\[
+C_j=\{1,2,\dots,j\}\quad(2\le j\le g),\qquad D_j=\{2,j,j+1,\dots,g\}\quad(3\le j\le g).
+\]
+The outer boundary is $C_g$. Use the contours $C_j$ with $j<g$ in the first copy and the $D_j$ contours in the
+second. In each copy the cyclic order of the leaves is that of $I$, increasing, followed by $2$. The two contour families are nested separately
+and each contour contains a consecutive cyclic interval. Gluing corresponding cuffs, including the outer ones, produces
+a closed surface of genus $g$. When $g=2$, $C_2$ itself is the outer cuff. Each copy consists of $g-1$ pairs of pants. \Cref{fig:g3} shows the case $g=3$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.82,every node/.style={font=\footnotesize}]
+\foreach \cx/\copyname/\cont in {0/{first copy}/1, 7.4/{second copy}/2}{
+  \begin{scope}[shift={(\cx,0)}]
+  \draw[thick] (0,0) circle (3);
+  \node at (0,-3.45) {\copyname};
+  % leaves in cyclic order 1,3,2 (counterclockwise)
+  \foreach \ang/\lab in {210/1, 330/3, 90/2}{
+    \draw[thick,fill=gray!15] (\ang:1.55) circle (0.42);
+    \node at (\ang:1.55) {$\lab$};
+  }
+  \ifnum\cont=1
+    % C_2 encloses leaves 1 and 2
+    \draw[dashed,rotate=150] (0.7,0) ellipse (1.4 and 2.0);
+    \node at (150:2.55) {$C_2$};
+  \else
+    % D_3 encloses leaves 2 and 3
+    \draw[dashed,rotate=30] (0.7,0) ellipse (1.4 and 2.0);
+    \node at (30:2.55) {$D_3$};
+  \fi
+  % strands: three at leaves 1 and 3, one at leaf 2
+  \foreach \ang/\off in {210/-14, 210/0, 210/14, 330/-14, 330/0, 330/14}{
+    \draw (\ang+\off:3) -- ([shift={(\ang:1.55)}] {\ang+2.2*\off}:0.42);
+  }
+  \draw (90:3) -- (90:1.97);
+  \end{scope}
+}
+% strand labels, first copy: A_i B B read counterclockwise
+\foreach \ang/\lab in {196/A_1, 210/B, 224/B, 316/A_3, 330/B, 344/B, 90/B}{
+  \node at (\ang:3.35) {$\lab$};
+}
+% second copy: B B A_i
+\begin{scope}[shift={(7.4,0)}]
+\foreach \ang/\lab in {196/B, 210/B, 224/A_1, 316/B, 330/B, 344/A_3, 90/B}{
+  \node at (\ang:3.35) {$\lab$};
+}
+\end{scope}
+\end{tikzpicture}
+\caption{The two planar copies for $g=3$. The leaves occur in the cyclic order $1,3,2$; the cuffs at leaves $1$ and $3$
+are $X_1$ and $X_3$, the cuff at leaf $2$ is $Y$, and the outer circle is $C_3$. The dashed curves are the contours
+$C_2=\{1,2\}$ and $D_3=\{2,3\}$. Strand labels are read counterclockwise. Each leaf of $I$ receives three strands, one of $A_i$ and two of $B$, and leaf $2$
+receives one strand of $B$. After the copies are glued, the five strands of $B$ close up into a single circle, which
+therefore crosses $X_1$ and $X_3$ twice and $Y$ once.}
+\label{fig:g3}
+\end{figure}
+
+
+There are vertical curves $A_i$ for $i\in I$ and a single further vertical curve $B$. To construct them, draw disjoint
+strands from the outer cuff to each leaf in each copy. Use three strands at leaf $i\in I$ and one at leaf $2$. Read the
+three strands at leaf $i$ in the order $A_iBB$ in the first copy and $BBA_i$ in the second, and read the single strand
+as $B$. At the outer cuff concatenate the blocks in the displayed cyclic leaf order, with the lone $B$ last. This
+prescription is realized successively through each pair of pants. At its outer boundary the two child blocks are
+consecutive in cyclic order, and one routes each block by parallel copies of an arc to the corresponding child. Thus
+every strand crosses the contours of its ancestors exactly once and no other contours. For the first copy one may start
+the outer list at leaf $2$ to see the nested prefixes, and for the second at leaf $1$ to see the nested suffixes.
+
+Glue the copies with opposite orientations, matching the lists in their reading directions. At a leaf match the
+$A_i$'s and the first and second $B$'s following them cyclically. At the outer cuff match the $A_i$'s and every
+intervening slot in order. Indeed the two outer lists agree after a cyclic shift of two places. Every $A_i$ gives one
+closed curve. For $B$, number the $2(g-1)+1$ strands in each copy by their leaf order, taking the two at each leaf in
+their block order. Passage across the leaves preserves the indices. Passage across the outer cuff translates them by two
+modulo $2(g-1)+1$. Since this number is odd, translation by two is a single cycle and the strands form a single circle. Orient all vertical curves
+inward in the first copy and outward in the second. All crossings on each horizontal circle are coherent, and the
+horizontal orientations can be chosen so all intersection signs agree. We use the common positive convention. The
+reading directions agree with these orientations after choosing the surface orientation.
+
+Cutting a pair of pants along one strand to each child gives an octagon, with four strand sides and four cuff sides.
+Each further parallel copy cuts off a rectangle and leaves the side count of the octagon unchanged. Thus the complement
+consists of $2g-2$ octagons and rectangles. The incidence graph is connected since $B$ meets every horizontal curve. If
+$M$ denotes the unsigned intersection matrix, its rows at the leaves are
+\[
+M_{X_i}=e_i^T+2e_B^T,\qquad M_Y=e_B^T.
+\]
+Each remaining row is the sum of the leaf rows in its contour, and $M$ has column rank $g$. In particular the vertical
+curves are homologically independent.
+
+\subsection{The local system and the intersection rows}
+Use the real inner product space $E$ of traceless Hermitian matrices, identified with $\mathfrak{su}(n)$ by
+multiplication by $i$. Choose a traceless real diagonal $D$ with distinct entries and unit vectors $u,z\in\mathbb C^n$, to be chosen in \cref{sec:compression}.
+Put
+\[
+b=\exp(itD),\qquad a_1=\exp\bigl(it\delta(uu^*-I_n/n)\bigr),\qquad a_i=\exp\bigl(it\rho(zz^*-I_n/n)\bigr)\quad(i\ge3).
+\]
+Here $t,\delta,\rho>0$ are small. Cut along the vertical circles, trivialize on the cut surface and give the positive
+crossings of $A_i$, $B$ the constant transitions
+\[
+a_ib^{-2},\qquad b
+\]
+respectively. The negative crossings use their inverses. Gluing a trivial flat bundle along disjoint circles by constant
+maps defines a flat bundle. In particular each vertical holonomy is trivial.
+
+Multiply words in order of traversal, taking a positive crossing to be the one made by an oriented horizontal. The
+holonomies on $X_i$, $Y$ based just before their first indicated crossings are $a_i$, $b$. For a contour the word is the
+cyclic concatenation of the corresponding blocks in its copy. The expression from the second copy on the common outer
+cuff differs only by cyclic conjugacy.
+
+For each horizontal curve $H$ let $L_H$ at that curve denote the space of parallel labels, identified with the fixed
+space of its adjoint holonomy in the indicated initial frame. Write $R$ for the pairing of these labels with the
+vertical labels. More explicitly, in the adjoint row $R_H^*\xi$ of a horizontal $H$ each crossing contributes
+$\Ad(p^{-1})\xi$ in the appropriate vertical coordinate, where $p$ is the preceding prefix of its word. One uses the
+incoming side of the cut for the vertical frame. This is a single frame all along the vertical circle since the
+connection is trivial on that side. In particular, for $S_v=\{X\in E: Xv\in\mathbb Cv\}$ and $\mathcal D$ the traceless
+diagonal space, one has
+\[
+R_{X_i}^*\xi=e_i\otimes\xi+e_B\otimes(\Ad b^2+\Ad b)\xi,\qquad
+\xi\in S_u\ (i=1),\quad \xi\in S_z\ (i\ge3),
+\]
+\[
+R_Y^*\xi=e_B\otimes\xi,\qquad \xi\in\mathcal D.
+\]
+Indeed the two prefixes following $A_i$ are $a_ib^{-2}$ and $a_ib^{-1}$, and $\xi$ commutes with $a_i$.
+
+For the remaining curves the first logarithmic variation at $t=0$, divided by $i$, is
+\[
+C_j:\ D+\delta(uu^*-I_n/n)+(j-2)\rho(zz^*-I_n/n),\qquad D_j:\ D+(g-j+1)\rho(zz^*-I_n/n).
+\]
+In each case the two extra $B$'s cancel the term from $b^{-2}$ to first order. These matrices have simple spectrum for
+sufficiently small $\delta,\rho$, and the corresponding holonomies have simple spectrum for sufficiently small $t>0$.
+Their fixed spaces converge to the respective traceless diagonal spaces in the eigenbases of these variations, by
+applying the simple spectral projections to the rescaled logarithms. In the successive limits $t\to0$, $\rho\to0$, the
+$C_j$ label spaces therefore tend to the centralizer of $D+\delta uu^*$ in $E$, and the $D_j$ spaces to $\mathcal D$.
+Every prefix transport tends to the identity. Thus the limiting adjoint row for a regular curve $H$ is $M_H^T\otimes\xi$
+for $\xi$ in the indicated space. The leaf spaces at $X_i$ are held fixed in taking these limits. There are $2(g-1)$
+regular rows including $Y$ and $g-1$ distinguished $X_i$ rows of dimension $(n-1)^2$, so their total dimension is
+$(g-1)(n^2-1)$ and their total central dimension is $(g-1)(2n-1)$.
+
+\subsection{Vertical weights}
+Assign positive rational vertical weights $v_i$ at $A_i$ and $\lambda$ at $B$, with diagonal matrix $V_0$, and positive
+rational horizontal weights with diagonal matrix $W$. The weighted row Gram matrices are
+\[
+W^{1/2}RV_0R^*W^{1/2},\qquad W^{1/2}MV_0M^TW^{1/2},
+\]
+where weights on label spaces act by scalars. In particular the unscaled horizontal block at $X_i$ has quadratic form
+\[
+v_i\|\xi\|^2+\lambda\|(\Ad b^2+\Ad b)\xi\|^2=(v_i+4\lambda)\|\xi\|^2-\lambda\|[b,\xi]\|_{HS}^2.
+\]
+Clearing the two sets of denominators multiplies both spectra by the same constant. For integral weights take a
+positive eigenvector $h$ of $WMV_0M^T$ with eigenvalue $s$ and set $l=V_0M^Th$. Such a vector exists by connectedness, or
+by maximizing the Rayleigh quotient of the symmetric conjugate and taking absolute values. Rectangles of heights $h$ and
+widths $l$ have horizontal circumferences $Ml$ and vertical circumferences $M^Th$. The two shears of parameters $s,1$, as in Thurston's construction~\cite{Thurston},
+realize exactly the integer horizontal and vertical multiplicities. The angle count gives $2g-2$ simple zeros. In the
+derivative of the vertical twist, the contribution of each vertical circle is multiplied by its multiplicity, giving the
+two Gram matrices above.
+
+\subsection{Dense image}
+We take $D$ with distinct ordered nonzero differences and $u$ real with all entries positive. For small $t>0$, $\Ad b$ on
+complex traceless matrices separates all off-diagonal matrix units from one another and from the diagonal. Every entry of
+$a_1$ is nonzero. A complex invariant subspace for the two conjugations with a nonzero off-diagonal entry contains a
+matrix unit by polynomial interpolation. Conjugating this unit by $a_1$ gives a matrix with all entries nonzero.
+Interpolation gives all off-diagonal units. A subspace contained in the diagonal must vanish, since $a_1H=H'a_1$ for
+diagonal $H,H'$ forces both scalar. Applying this to the orthogonal complement proves irreducibility. The crossing words
+generate a subgroup containing $b$ and $a_1$ in a common frame. Indeed the cut surface is connected by independence of
+the vertical homology classes (a disconnection gives a nonzero boundary relation), and paths within it have trivial
+transport.
+
+This irreducibility persists nearby by compactness of Grassmannians. For clarity, take $0<\|a_1-I_n\|<1/2$ in the operator norm, smaller also
+than the distance from the identity to any other central element. If the generated group were finite, its closest
+nonidentity member $U$ would commute with every conjugate $a$ of $a_1$ in that group, since
+$\|UaU^{-1}a^{-1}-I_n\|\le2\|U-I_n\|\,\|a-I_n\|$. Those conjugates span all traceless matrices after removal of traces.
+Thus $U$ is central, a contradiction. The closure is an infinite compact Lie subgroup. Its nonzero Lie algebra
+complexifies to an invariant subspace, hence is the full Lie algebra. This works throughout a neighborhood, as in
+\cite[Lemma~4]{SP}.
+
+\section{Two compression calculations}\label{sec:compression}
+
+\begin{lemma}\label{lem:compression}
+Let $E$ be the real space of traceless Hermitian $n\times n$ matrices with the Hilbert--Schmidt metric. For a unit vector
+$u$ let $S_u\subset E$ be the matrices preserving its line. For generic real diagonal traceless $D$ and real unit $u$,
+the form
+\[
+X\longmapsto\|[D,X]\|_{HS}^2,\qquad X\in S_u,
+\]
+has positive simple spectrum. One may take $D$ with all ordered nonzero differences distinct and $u$ strictly positive.
+\end{lemma}
+
+\begin{proof}
+Work in a basis with $u=e_0$, put $k=n-1$, and take
+\[
+D_t=\begin{pmatrix}\alpha & tv^T\\ tv & \diag(\beta_1,\dots,\beta_k)\end{pmatrix}.
+\]
+Choose $\alpha,\beta_1,\dots,\beta_k$ with all pairwise distances distinct and positive, and $v\in\mathbb R^k$ with
+distinct positive coordinate squares. Subtracting a scalar from $D_t$ has no effect. Write $X=(-\tr H)\oplus H$ for a
+Hermitian $k\times k$ matrix $H$. Its squared norm is $\tr(H^2)+(\tr H)^2$, and the form is
+\[
+\|[\diag\beta,H]\|_{HS}^2+\epsilon B(H,H),\qquad B(H,H)=2\|(H+\tr(H)I)v\|^2,\qquad \epsilon=t^2.
+\]
+Real symmetric and imaginary skew-symmetric matrices are orthogonal for the metric and both terms. On the diagonal space
+the metric matrix is $L=I+\mathbf 1\mathbf 1^T$. There the perturbing form has matrix $2L\diag(v_i^2)L$. Its eigenvalues
+relative to the metric are those of $2(\diag(v_i^2)+vv^T)$, positive and simple. Indeed no eigenvector is orthogonal to
+$v$, since such a vector would be a coordinate eigenvector. These eigenvalues are the first-order shifts at zero. This
+follows by projecting the eigenvalue equation to the diagonal space and dividing by $\epsilon$, since the complementary
+block is invertible at zero.
+
+For $i<j$ the unperturbed eigenvalue $a_{ij}=(\beta_i-\beta_j)^2$ occurs once in each sector. The corresponding unit
+vectors are
+\[
+F_{ij}=(E_{ij}+E_{ji})/\sqrt2,\qquad G_{ij}=i(E_{ij}-E_{ji})/\sqrt2.
+\]
+For either vector $e$ the expansion within its sector is
+\[
+a_{ij}+\epsilon B(e,e)+\epsilon^2\sum_{f\perp e}\frac{B(e,f)^2}{a_{ij}-a_f}+O(\epsilon^3),
+\]
+where the sum runs through the rest of an orthonormal eigenbasis for the unperturbed form. To see this, normalize the
+perturbed eigenvector to have component one on $e$, solve for its orthogonal complement by inverting the complementary
+block near $a_{ij}$, and substitute into the $e$ equation.
+
+The first-order term is $v_i^2+v_j^2$ in both sectors. The absolute couplings to the other off-diagonal pairs are also
+identical, vanishing for disjoint pairs and equal to $|v_jv_l|$ for $ij$, $il$. Only the real sector couples to the
+diagonal space, where
+\[
+B(F_{ij},\diag h)=\sqrt2\,v_iv_j(e_i+e_j)^TLh.
+\]
+The squared dual norm of this functional is $2v_i^2v_j^2(e_i+e_j)^TL(e_i+e_j)=12v_i^2v_j^2$. Consequently the real
+eigenvalue exceeds its imaginary companion by
+\[
+\frac{12t^4v_i^2v_j^2}{(\beta_i-\beta_j)^2}+O(t^6).
+\]
+This separates every pair for sufficiently small positive $t$. No eigenvector of $D_t$ is orthogonal to $e_0$, since the
+lower block has simple spectrum and every $v_i$ is nonzero. Passing to its real eigenbasis and choosing signs gives the
+required diagonal matrix and positive vector. The strict spectral conditions are generic since vanishing of the
+determinant or discriminant of the compression is a real analytic condition on the connected parameter space. The single
+example just given excludes identical vanishing.
+\end{proof}
+
+Choose the preceding $D=\diag(d_i)$ and $u$ so the $p_i=u_i^2$ are distinct as well. Use
+$H=\{h\in\mathbb R^n:\sum h_i=0\}$, and on it put
+\[
+Q_p=2(\diag p-pp^T)|_H.
+\]
+It is positive by weighted variance and has simple spectrum. Indeed the eigenvalue equation for half this form is
+$(p_i-\alpha)h_i=p_i(p^Th)$, the multiplier for the constraint $\sum h_i=0$ vanishing on summing. No $p_i$ is an eigenvalue and each eigenspace has dimension at most one. Let $P_F$ mean
+orthogonal projection onto $F$, and write
+\[
+z=e^{i\varepsilon D}u,\qquad \mathcal C=\{H\in E:[H,D+\delta uu^*]=0\}.
+\]
+Both $S_z$ and $S_u$ have the simple commutator spectrum of the lemma since the phase matrix commutes with $D$.
+
+\begin{lemma}\label{lem:distances}
+Fix sufficiently small $\varepsilon>0$, then sufficiently small $\delta>0$. The following squared distances, in the
+indicated domains with their induced metrics, have positive simple spectra:
+\begin{gather*}
+\mathcal C\ \text{to}\ S_u,\qquad \mathcal D\ \text{to}\ S_z,\\
+\mathcal C\ \text{to}\ S_z+\mathcal D,\qquad \mathcal D\ \text{to}\ S_z+\mathcal C.
+\end{gather*}
+In particular $S_z\oplus\mathcal D\oplus\mathcal C=E$ as a vector space direct sum. Both forms on the second line,
+divided by $\delta^2$, tend as $\delta\downarrow0$ to a common form $L_\varepsilon=\varepsilon^2Q_p+O(\varepsilon^4)$ in
+isometric diagonal coordinates.
+\end{lemma}
+
+\begin{proof}
+The squared distance to $S_z$ of $H\in E$ equals $2\|(I_n-zz^*)Hz\|^2$ by taking the two off-diagonal blocks for the line
+of $z$. For diagonal $H$ this is $Q_p$. At $\delta=0$ the first form is also $Q_p$, proving the first line by continuity.
+
+Let $J_\delta h=O_\delta\diag(h)O_\delta^T$ with $O_\delta$ the real orthogonal eigenbasis of $D+\delta uu^*$ continuing
+the identity. This is a smooth isometry onto $\mathcal C$. Differentiating the commuting relation gives
+\[
+(J_0'h)_{ij}=u_iu_j\frac{h_i-h_j}{d_i-d_j}\quad(i\ne j),\qquad (J_0'h)_{ii}=0.
+\]
+Modulo $S_z$, take coordinates $\sqrt2(I_n-uu^*)e^{-i\varepsilon D}Hz$ in the complex orthogonal complement of $u$, with
+real inner product. Diagonal matrices span its real part since $Q_p$ is positive and the dimensions agree. Projecting
+further off $\mathcal D$ leaves just the imaginary part. In component $i$, before multiplication by $\sqrt2$, the
+imaginary part for $H=J_0'h$ is
+\[
+u_i\sum_{j\ne i}p_j\frac{h_i-h_j}{d_i-d_j}\sin\bigl(\varepsilon(d_j-d_i)\bigr)=-\varepsilon u_i(h_i-p^Th)+O(\varepsilon^3)\|h\|.
+\]
+The projection along $u$ contributes no imaginary term by Hermitian symmetry. Squaring gives $L_\varepsilon$. In reverse
+order write $P_\delta=P_{(S_z+\mathcal C)^\perp}$, smooth near zero since $S_z$ and $\mathcal D$ meet trivially. Then
+$P_\delta J_0=P_\delta(J_0-J_\delta)$, giving exactly the same limiting square. Positivity and simplicity follow in the
+stated order of choices. The dimension identity $(n-1)^2+2(n-1)=n^2-1$ finishes the proof.
+\end{proof}
+
+\section{Separating the whole spectrum}\label{sec:separate}
+We give a short principle for choosing weights. In each Euclidean row space $L_i$ take the adjoint row as a map
+$A_i:L_i\to F$. This notation is local to the principle. Write $P_{<i}$ for orthogonal projection onto the span of the
+images of the preceding maps.
+
+\begin{lemma}\label{lem:weights}
+If each $A_i^*(I-P_{<i})A_i$ has simple positive spectrum, then one can give the successive row blocks positive rational
+weights $w_i$ so that $\sum_iw_iA_iA_i^*$ has simple positive spectrum on the sum of the images.
+\end{lemma}
+
+\begin{proof}
+Add one block at a time with a small positive weight $w$. On the preceding span the old operator is positive definite
+with simple spectrum. Restrict to the enlarged span. The old zero eigenspace there is the image of $(I-P_{<i})A_i$. The
+first-order slopes on this eigenspace are exactly the eigenvalues of the stated residual matrix, by interchanging the
+factors. Indeed the old positive block can be eliminated in the eigenvalue equation for an eigenvalue tending to zero,
+giving the compression multiplied by $w$ with error $O(w^2)$ in operator norm. Equivalently, division by $w$ and
+compactness of an orthonormal system of the small eigenvectors give the full list of slopes. Hence small rational weights
+suffice at every step.
+\end{proof}
+
+We apply this lemma to the orthogonal sum of the twisted and ordinary calculations, using the same weight on a
+horizontal circle for the two calculations. The adjoint rows are $V_0^{1/2}R_H^*$ and $V_0^{1/2}M_H^T$ in their separate
+spaces, with $v_i=1$. The order is
+\[
+(X_i)_{i\in I},\quad Y,\quad C_2,\quad D_g,D_{g-1},\dots,D_3,\quad C_3,C_4,\dots,C_g,
+\]
+omitting empty lists. At $Y$ the ordinary rows already span $\mathbb R^g$ including that row. For each later block its
+ordinary contribution acts within this old span and has zero compression. It can be kept in the induction: the
+elimination in \cref{lem:weights} is unchanged by an $O(w)$ term confined to the old positive block.
+
+\subsection{The leaves}
+At a fixed small $t>0$ the form $\|[b,\xi]\|_{HS}^2$ on each of $S_u$, $S_z$ is positive simple because after division
+by $t^2$ it converges to the form in Section~3. For an $X_i$, the inner products with earlier leaves are $O(\lambda)$,
+while the earlier Gram matrix tends to the identity as $\lambda\downarrow0$ by their separate $e_i$ coordinates.
+Projecting off these rows therefore changes the Gram by $O(\lambda^2)$. The slopes at $\lambda=0$ are $4$ minus the
+commutator eigenvalues, together with the distinct ordinary slope $4$.
+
+For $Y$, use the diagonal identification $\mathcal D\simeq H$. With $w_1'=u$ and $w_i'=z$ for $i\ge3$, its inner-product
+map to the $i$th leaf is $2\lambda P_{S_{w_i'}}|_{\mathcal D}$, since $b$ fixes $\mathcal D$ by conjugation. On
+$\mathcal D$ the squared projection onto any of these spaces is $I-Q_p$. Thus the Gram after projecting off all $X_i$,
+and its ordinary counterpart, are
+\begin{equation}\label{eq:Y}
+\lambda I-4\lambda^2(g-1)(I-Q_p)+O(\lambda^3),\qquad \lambda-4\lambda^2(g-1)+O(\lambda^3).
+\end{equation}
+Indeed the inverse Gram of the preceding leaves is $I+O(\lambda)$. The positive simple eigenvalues of $Q_p$ separate every
+coefficient in order two from the scalar one. This uses the extra crossing twice, once on each side of the projection.
+
+\subsection{The other rows}
+Only twisted residuals remain. In projecting later rows we can divide the $Y$ row by $\sqrt\lambda$ without changing its
+span. It then contributes exactly $e_B\otimes\mathcal D$. All other rows have $B$ coordinate tending to zero as
+$\lambda\downarrow0$. We compute their residuals at this limit, with $t\to0$ and then $\rho\to0$ in the labels as in
+Section~2. The successive regular rows become
+\[
+C_j:\ \Bigl(e_1+\sum_{i=3}^je_i\Bigr)\otimes\mathcal C,\qquad D_j:\ \Bigl(\sum_{i=j}^ge_i\Bigr)\otimes\mathcal D.
+\]
+The $X_i$ have only their individual coordinates. Thus $C_2$ contributes the squared distance of $\mathcal C$ to $S_u$.
+Each successive $D_j$ contributes the squared distance of $\mathcal D$ to $S_z$ on coordinate $j$. Indeed its later
+coordinates can be subtracted using $D_{j+1}$ if $j<g$, and no prior suffix touches coordinate $j$. After all suffixes,
+the preceding span contains the separate diagonal space on each coordinate $j\ge3$. Subtracting $C_{j-1}$ at each step
+leaves $C_j$ with the squared distance of $\mathcal C$ to $S_z+\mathcal D$ on coordinate $j$. Each assertion follows by
+orthogonal projection, since after the indicated subtractions the old span is a sum of spaces on separate coordinates.
+All these squared forms are positive simple by \cref{lem:distances}.
+
+These computations also show independence of every preceding family in the rescaled twisted calculation. Consequently
+the projections are continuous at this limit, by the formula for a projection in terms of a full-rank Gram matrix. Fix
+$D$, $u$, then $\varepsilon$, then $\delta$ as above. Take $\rho$ small and positive, then $t$ small and positive,
+preserving the regular residual tests at $\lambda=0$ with the rescaled $Y$, making the leaf commutator spectra simple, and
+meeting the smallness conditions of \cref{sec:curves} for dense image.
+Now choose $\lambda$ positive rational sufficiently small for all the tests, including \eqref{eq:Y}. \Cref{lem:weights}
+supplies the horizontal weights. Clear denominators separately. We have proved the following.
+
+\begin{proposition}\label{prop:matrices}
+The crossing map $R$ is onto. There are integral multiplicities such that
+\[
+Q=W^{1/2}RV_0R^*W^{1/2},\qquad Q_0=V_0^{1/2}M^TWMV_0^{1/2}
+\]
+are positive definite with simple, mutually disjoint spectra.
+\end{proposition}
+
+For $Q_0$ we have interchanged factors. For $Q$, full row rank follows from the positivity of every successive residual
+on its twisted domain. The numbers in \cref{thm:main} are the eigenvalues of these two matrices.
+
+\section{From the matrices to the return}\label{sec:return}
+We detail the application of the local return argument of \cite[Sections~4--5]{SP} since the vertical multiplicities and
+the multiple intersections are important here. Use the surface of Section~2 and call the horizontal and vertical shears
+$H$, $V$. The derivative of $F_N=VH^N$ on the flat surface has trace $2+sN$ and determinant one. Diagonalizing in
+area-one charts gives a closed period with $T_N$ the logarithm of its expanding eigenvalue. The period need not be
+primitive.
+
+\subsection{Local coordinates}
+At the constructed character $p$ the tangent is $H^1(S;\Ad p)$ with its intersection form $\Omega$, the symplectic form of Goldman~\cite{Goldman}. Indeed the
+differentiated surface relation gives cellular cocycles, and conjugation gives coboundaries. The obstruction space in
+degree two vanishes by duality since the invariant Lie algebra is zero. The effective compact conjugation group acts
+freely near $p$, so a smooth slice provides a chart. We identify with homology by intersection, with the conventions of
+\cite{SP}. The dimension is $2m$ by Euler characteristic.
+
+Let $U$ and $Z$ send horizontal and vertical parallel labels to the respective homology classes. Define
+$\langle a,J^\flat v\rangle=\Omega(Ja,v)$. Disjointness within each family and the sum over the crossings give
+\[
+U^\flat U=Z^\flat Z=0,\qquad U^\flat Z=R,\qquad Z^\flat U=-R^*.
+\]
+Thus $\ker U^\flat=\operatorname{im}U$ by rank and dimension. Vertical holonomies are trivial, so $V(p)=p$ and
+$dV=I-ZV_0Z^\flat$. Each crossing of a twist collar inserts the signed power of the core. Differentiation transports the
+label by the prefix of the test path and adds the contributions, with the indicated multiplicity. This explains why two
+crossings of $B$ contribute a sum of transports.
+
+For each horizontal holonomy $a$ at $p$ with fixed Lie algebra $L_a$, write a nearby holonomy in the form
+$u'a\exp(x_a)(u')^{-1}$ with $x_a\in L_a$ and $\log u'\in L_a^\perp$. Here use skew-Hermitian coordinates, and take $x_a$ and $u'$ as functions on the slice
+through $p$, where each point is a representation; for $n\ge3$ the algebra $L_a$ is nonabelian and $x_a$ is not a
+function on the quotient. The inverse
+function theorem applies since $I-\Ad a$ is invertible on $L_a^\perp$. The differential of the collected $x$ is
+$U^\flat$, so complete $x$ to coordinates $(x,y)$ centered at $p$. For each $N$ choose bounded $c_{0,a}$ in the center of
+$L_a$ with $\exp(c_{0,a})=a^{-N}$. Indeed choose bounded eigenangles constant on each eigenspace and correct the trace by
+a bounded multiple of $2\pi$ on a simple eigenline. The full set of choices is a translate $c_0+\Lambda$ of a fixed
+lattice of rank $r$ in the direct sum of centers.
+
+On $x=(c+\zeta)/N$ with $c\in c_0+\Lambda$, the horizontal insertion at weight $w_a$ is exactly
+$u'\exp(w_a\zeta_a)(u')^{-1}$ or its inverse. Centrality is needed for this identity. Consequently the local return
+equals $G(x,y,\zeta)$ for a smooth function independent of $c$, $N$. It is obtained by evaluating the inverse vertical
+images of the generators with these horizontal insertions, and extending the slice coordinates smoothly off the relation
+submanifold. At the origin the insertion differentials are intrinsic, since parallel insertions cancel on the boundary of
+each relation disk. In the two output coordinates write $G=(G_1,G_2)$. We have
+\[
+G(x,y,0)=V(x,y),\qquad D_\zeta G(0)=dV\,UW,\qquad A=D_\zeta G_1(0)=RV_0R^*W.
+\]
+In particular $A$ is invertible.
+
+\subsection{The shift and its exponents}
+Take arbitrary two-sided symbols $c_j$ in the lattice translate with $\|c_j\|\le\kappa N$ and write
+$x_j=(c_j+\zeta_j)/N$. Solve
+\[
+G_1(x_j,y_j,\zeta_j)-x_{j+1}=0,\qquad G_2(x_j,y_j,\zeta_j)-y_{j+1}=0
+\]
+on a small ball of bounded sequences. At $N^{-1}=0$, $c_j/N=0$ and zero unknowns put $C=D_yG_1(0)$ and
+$D'=D_\zeta G_2(0)$. Since both input images are $dV\operatorname{im}U$, $D_yG_2(0)=D'A^{-1}C$. The linearized inverse
+for right sides $f_j$, $h_j$ is
+\[
+y_{j+1}=D'A^{-1}f_j-h_j,\qquad \zeta_j=A^{-1}(f_j-Cy_j).
+\]
+Fix first the radius of a closed ball, below a third of the shortest lattice length. Take it small enough that on the
+ball the derivative of the residual, composed with this inverse, is within $1/2$ of the identity for small $\kappa$ and
+large $N$; this holds by continuity of the finite-dimensional derivatives and the bounded shift. At the origin the residual is
+$O(\kappa)$ in the supremum norm, since $G(0,0,0)=0$ and $\|c_j/N\|\le\kappa$, so for small $\kappa$ the inverse
+applied to it is at most half the radius. Subtracting this inverse times the residual therefore maps the ball into
+itself and contracts, uniformly over itineraries. Coordinatewise subsequences and uniqueness prove continuity in the
+product topology. Different symbols occupy disjoint $x$ regions. Invertibility then gives a conjugacy on the compact
+image. The symbol count follows by counting lattice points in a ball of radius $\kappa N$.
+
+In these coordinates $N^{-1}DF_N=N^{-1}D_{(x,y)}G+D_\zeta G\,\mathrm{pr}_x$ is uniformly close to $dV\,UWU^\flat$: the error is as
+small as desired once the chart and $\kappa$ are small and $N$ is large, and it is taken below the cone thresholds of
+the next paragraph. The
+latter is zero on $\ker U^\flat$ and similar to $Q$ on the complementary image $dV\operatorname{im}U$. For ordinary
+cohomology the same twist formula gives the scaled limit $(I-Z_0V_0Z_0^\flat)U_0WU_0^\flat$ using scalar labelled
+classes. Its nonzero eigenvalues are those of $Q_0$ by interchanging factors, and its rank is $g$ since the horizontal
+span is isotropic and $M$ has rank $g$.
+
+For either limit use the Euclidean norm in an eigenbasis and take exterior powers through the positive half. The leading eigenvalue of
+each power is the product $a$ of the largest corresponding eigenvalues, and the complementary norm $b$ is smaller. An
+error of norm $\gamma$ in this power gives upper growth $(a+\gamma)^k$ over $k$ steps. On the cone where the
+complementary norm is at most the absolute leading coordinate, the leading coordinate grows by at least $a-2\gamma$, and
+the new complementary norm is at most $b+2\gamma$ times the old absolute leading coordinate. Take $4\gamma<a-b$, and $\gamma$ small
+enough that $\log(1+\gamma/a)$ and $-\log(1-2\gamma/a)$ are below $\eta/3$ in every power. For each $N$ the derivative
+and its inverse are bounded on the compact invariant set, so the multiplicative ergodic theorem gives the Lyapunov
+exponents of every ergodic probability there, and the resulting lower growth $(a-2\gamma)^k$ and the upper bound control
+the sums of the leading exponents. Taking
+differences and restoring $\log N$ gives the intervals of the theorem. Symplecticity gives the negative half. Dividing by
+$T_N$ gives the stated limit.
+
+Finally scalar multiplication has only the finite ambiguity of opposite twists by $n$th-root characters, using local
+roots of the determinant. No nonidentity such twist fixes $p$: a conjugating matrix would commute projectively with a
+dense subgroup, hence with all of $\SU(n)$ projectively, and then exactly by connectedness and the finite center. It
+would be scalar. Shrink the chart to separate its finite translates. This gives the claimed embedding and a product
+derivative. Take the Bernoulli law on the shift times Haar measure on the torus. The torus automorphism is mixing by the
+Fourier criterion since it has no eigenvalue of modulus one. Almost every determinant character has dense image, while
+the commutators of a scalar twist have closure generating $\SU(n)$. The product measure therefore gives dense image
+almost surely, completing the proof of \cref{thm:main}.
+
+\section{The dimension attained by these sets}\label{sec:dimension}
+Let $X_N$ be the full set just constructed and $\beta_N$ the image of the uniform Bernoulli law. Keep the chart size, the
+tolerance and $\kappa$ fixed, sufficiently small. The dimension of a measure is the infimum of the Hausdorff dimensions of
+its full-measure Borel sets.
+
+\begin{corollary}\label{cor:dim}
+With respect to any smooth fibre metric,
+\[
+\lim_{N\to\infty}\dim_HX_N=\lim_{N\to\infty}\dim_H\beta_N=2(g-1)(2n-1).
+\]
+For the products with the scalar torus and Haar measure add $2g$. Thus for $n>2$ this particular
+construction has a limiting deficit of $2(g-1)n(n-2)$ relative to the ambient dimension.
+\end{corollary}
+
+\begin{proof}
+Write $P=dV\,UWU^\flat$, $E^+=\operatorname{im}P$ and $E^-=\ker P$. These are complementary Lagrangians. Choose an error
+below the cone thresholds for $P$ and $P^\dagger$ used below, then fix the chart, the ball and $\kappa$, and take $N$
+large. Uniformly on $X_N$ the forward derivative divided by $N$ is then within this error of $P$. The derivative of the inverse at the image,
+also divided by $N$, is correspondingly close to $P^\dagger=J^{-1}P^TJ$, where $J$ is the matrix of the form at the chart
+origin. Indeed $A^{-1}=J_x^{-1}A^TJ_{F_Nx}$ for $A=D_xF_N$, and both form matrices are close to $J$. The adjoint has
+image $E^-$ and kernel $E^+$ by the Lagrangian property. Thus $P$ is invertible on $E^+$ and $P^\dagger$ on $E^-$.
+
+Use the maximum of two Euclidean norms in this splitting. There are $0<c<C$ independent of $N$ and a radius $a_N>0$ such
+that on pairs of points of $X_N$ at distance at most $a_N$ both maps are $CN$-Lipschitz. Moreover a difference
+satisfying $\|v^+\|\ge\|v^-\|$ expands by at least $cN$ under the forward map and stays in this cone. A difference with
+the reverse inequality has the reverse-time property. To check this for secants, take the normalized derivative errors
+smaller than a quarter of the two minimum singular values on the indicated subspaces. For fixed $N$, compactness and
+continuity give the same bounds with slightly enlarged errors on the short joining segments. Integrate the derivatives
+along each segment and compare with the same constant operator. Chart norms and smooth distances are equivalent here.
+
+Let $M_N$ denote the number of symbols. For fixed $N$, continuity of the coding gives $l_N$ such that agreement on
+$[-l_N,l_N]$ implies distance at most $a_N$. Agreement on $[-k-l_N,k+l_N]$ thus gives closeness through all times
+$-k,\dots,k$. Expanding forward or backward according to the initial cone bounds the initial distance by
+$a_N(cN)^{-k}$. Covering by these $M_N^{2k+2l_N+1}$ cylinders gives the upper bound below.
+
+Conversely, reduce $a_N$ below the separation of distinct time-zero symbol sets. A ball centered on $X_N$ of radius
+$a_N(CN)^{-k}$ lies, on $X_N$, in one cylinder on $[-k,k]$, hence has mass at most $M_N^{-2k-1}$. Interpolation between
+successive radii and the mass distribution bound give, once $cN>1$,
+\[
+\frac{2\log M_N}{\log(CN)}\le\dim_H\beta_N\le\dim_HX_N\le\frac{2\log M_N}{\log(cN)}.
+\]
+Now $\log M_N=r\log N+O(1)$ by lattice counting. The product follows by covering the scalar torus at the same scale and
+multiplying the ball mass estimate by a constant times the radius to the power $2g$.
+\end{proof}
+
+The proof also gives a restriction on this method. For a fixed collection of $h$ disjoint essential pairwise nonisotopic
+horizontal curves, central logarithm choices of size $O(N)$ give at most $O(N^{h(n-1)})$ symbols, since a centralizer
+center has dimension at most $n-1$. Cutting into pairs of pants gives $h\le3g-3$. Whenever the same two cone estimates
+and continuous coding hold, the upper bound is therefore $2(3g-3)(n-1)$ in the limit superior. This is below $2m$ for
+$n>2$. This restriction on a single family of central choices leaves Question~3 of \cite{SP} open for other
+constructions.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Does simplicity hold for the smooth invariant fibre volume over a natural stratum measure? The coding here controls
+only a restricted set of itineraries on particular closed periods.
+\item For $n\ge3$, can invariant sets with simple spectrum have dimension tending to the full fibre dimension? By the
+remark after \cref{cor:dim}, a single family of central logarithm choices gives at most $2(3g-3)(n-1)<2m$ under the
+same cone estimates at scale $N$, so such a construction needs either a different source of symbols or a different
+expansion scale.
+\item Can the gaps be kept bounded below in flow units? Here all positive exponents tend to one in flow time, and the width
+of a gap can tend to zero.
+\item Can separated rates be obtained for measures projecting to a base of maximal entropy, or to the Masur--Veech
+measure? The iteration here uses the same intersection matrix at every return. Varying the powers of the two shears
+gives other words in the base, but whether they carry an invariant base of positive entropy, with fibre estimates uniform
+over the varying returns, is not shown here.
+\item For which compact simple Lie groups does the repeated-crossing construction apply? The compression calculations of
+Section~3 use rank-one projectors in the defining representation of $\SU(n)$.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computer code is used in the proofs. The source and compiled paper are at
+{\sloppy\texttt{https://github.com/yspennstate/\allowbreak simple-\allowbreak vertical-\allowbreak spectra-\allowbreak every-\allowbreak rank-\allowbreak and-\allowbreak genus}.\par}
+
+\section*{Acknowledgments}
+The mathematics of this work was done by OpenAI Codex agents connected to Math Brain~\cite{MathBrainRepo} and working
+inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. Claude
+(Anthropic) wrote the introduction and edited the exposition.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Y.~Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Both entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The question it
+addresses is Question~2 of the paper of Shmalo and Paik~\cite{SP}, whose closed-orbit construction and local return
+argument it extends. The question on Lyapunov exponents of unitary character suspensions over the Teichm\"uller flow
+was posed by Joshua Paik, who set its goals (positivity, spectral gap and simplicity, first for $\SU(2)$ and then for
+$\U(n)$); Yitzchak Shmalo chose the project and directed the agents.
+The setting uses Thurston's construction of affine multitwists~\cite{Thurston} and Goldman's symplectic structure on
+character varieties~\cite{Goldman}. The construction with repeated crossings, the compression calculations of
+Section~3, the weighting principle of Section~4 and the dimension count of Section~6 were developed and written by OpenAI
+Codex agents working through the Brain framework~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo,MathBrainPaper}.
+Claude (Anthropic) wrote the introduction, drew \cref{fig:g3}, edited the exposition and set the manuscript. No proof assistant was used, and the proof has not yet
+been refereed independently. Y.~Shmalo directed the work and
+stands behind every mathematical claim, citation and any remaining error.
+
+\begin{thebibliography}{MB2}
+\bibitem{SP} Y.~Shmalo and J.~Paik, \emph{Simple Lyapunov spectra on unitary character varieties over closed
+Teichm\"uller orbits}, manuscript, December 2026.
+\bibitem{Goldman} W.~M.~Goldman, The symplectic nature of fundamental groups of surfaces, \emph{Adv. Math.} \textbf{54}
+(1984), 200--225.
+\bibitem{Goldman97} W.~M.~Goldman, Ergodic theory on moduli spaces, \emph{Ann. of Math. (2)} \textbf{146} (1997),
+475--507. \href{https://doi.org/10.2307/2952454}{doi:10.2307/2952454}
+
+\bibitem{PX} D.~Pickrell and E.~Z.~Xia, Ergodicity of mapping class group actions on representation varieties, I.
+Closed surfaces, \emph{Comment. Math. Helv.} \textbf{77} (2002), 339--362. \href{https://doi.org/10.1007/s00014-002-8343-1}{doi:10.1007/s00014-002-8343-1}
+
+\bibitem{Masur} H.~Masur, Interval exchange transformations and measured foliations, \emph{Ann. of Math. (2)}
+\textbf{115} (1982), 169--200. \href{https://doi.org/10.2307/1971341}{doi:10.2307/1971341}
+
+\bibitem{Veech} W.~A.~Veech, Gauss measures for transformations on the space of interval exchange maps, \emph{Ann. of
+Math. (2)} \textbf{115} (1982), 201--242. \href{https://doi.org/10.2307/1971391}{doi:10.2307/1971391}
+
+\bibitem{Kontsevich} M.~Kontsevich, Lyapunov exponents and Hodge theory, in \emph{The Mathematical Beauty of
+Physics (Saclay, 1996)}, World Scientific, 1997. arXiv:hep-th/9701164.
+
+\bibitem{Zorich} A.~Zorich, Deviation for interval exchange transformations, \emph{Ergodic Theory Dynam. Systems}
+\textbf{17} (1997), 1477--1499. \href{https://doi.org/10.1017/S0143385797086215}{doi:10.1017/S0143385797086215}
+
+\bibitem{Thurston} W.~P.~Thurston, On the geometry and dynamics of diffeomorphisms of surfaces, \emph{Bull. Amer. Math.
+Soc.} \textbf{19} (1988), 417--431.
+\bibitem{AV} A.~Avila and M.~Viana, Simplicity of Lyapunov spectra: proof of the Zorich--Kontsevich conjecture,
+\emph{Acta Math.} \textbf{198} (2007), 1--56.
+
+\bibitem{Forni} G.~Forni, Deviation of ergodic averages for area-preserving flows on surfaces of higher genus,
+\emph{Ann. of Math. (2)} \textbf{155} (2002), 1--103.
+
+\bibitem{FG} G.~Forni and W.~M.~Goldman, Mixing flows on moduli spaces of flat bundles over surfaces, in
+\emph{Geometry and Physics, Vol.~II}, Oxford Univ. Press, 2018, 519--534; arXiv:1707.03099.
+
+\bibitem{FGLM} G.~Forni, W.~M.~Goldman, S.~Lawton and C.~Matheus, Infinitesimal random dynamics of certain Veech
+groups on $\mathrm{SU}(2)$-character varieties, arXiv:2605.11298, 2026.
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
